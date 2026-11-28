@@ -34,6 +34,12 @@ What to open afterwards:
 The interactive console is optional and separate: `npm run db:reset && npm run serve`,
 then open `http://localhost:8787/console.html`.
 
+A hosted copy runs the same build as a Docker container: landing
+<https://clause-and-effect-eta.vercel.app/>, console
+<https://clause-and-effect-eta.vercel.app/console.html>. Same 12-contract seed and
+demo clock; dispatch goes to the sandbox sink, so no vendor is contacted. Redeploy
+with `npx vercel --prod`.
+
 ### Submission checklist
 
 | Requirement | Where |
