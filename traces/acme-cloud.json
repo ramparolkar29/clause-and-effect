@@ -1,0 +1,307 @@
+{
+  "contractId": "acme-cloud",
+  "note": "armed notice dispatched to a sandbox sink",
+  "agentClock": "2026-11-27",
+  "exportedAt": "2026-11-26T13:57:41.944Z",
+  "source": {
+    "path": "demo/pdfs/acme-cloud.pdf",
+    "sha256": "137a0adb1688ac81fefe2029344a13416d0175ce60220e58d9d26e207dcc5ac7"
+  },
+  "run": {
+    "id": "run_508338d352d4433ea9e0",
+    "trigger": "console",
+    "lane": "live",
+    "status": "completed",
+    "startedAt": "2026-11-26T13:57:36.740Z",
+    "endedAt": "2026-11-26T13:57:36.810Z"
+  },
+  "deadline": {
+    "renewalDate": "2026-12-29",
+    "noticeDueDate": "2026-11-29",
+    "status": "URGENT",
+    "daysUntilDue": 2
+  },
+  "facts": [
+    {
+      "field": "annual_value_minor",
+      "value": 48000000,
+      "page": 2,
+      "quote": "Annual Subscription Fee: INR 4,80,000 payable annually in advance.",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "currency",
+      "value": "INR",
+      "page": 2,
+      "quote": "All amounts are in Indian Rupees (INR).",
+      "confidence": 0.96,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "customer_name",
+      "value": "Ravi Trading Co",
+      "page": 1,
+      "quote": "This Agreement is made between Acme Cloud Pvt Ltd, Bengaluru (\"Provider\") and Ravi Trading Co, Pune (\"Customer\").",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "effective_date",
+      "value": "2025-12-29",
+      "page": 2,
+      "quote": "Effective Date: 29 December 2025.",
+      "confidence": 0.96,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "notice_days",
+      "value": 30,
+      "page": 3,
+      "quote": "This Agreement shall automatically renew for successive twelve (12) month Renewal Terms unless either party gives written notice of non-renewal at least thirty (30) days prior to the end of the then-current term.",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "notice_method",
+      "value": "email",
+      "page": 4,
+      "quote": "Notice shall be given by email to the address listed in Schedule A.",
+      "confidence": 0.92,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "renewal_term_months",
+      "value": 12,
+      "page": 3,
+      "quote": "This Agreement shall automatically renew for successive twelve (12) month Renewal Terms unless either party gives written notice of non-renewal at least thirty (30) days prior to the end of the then-current term.",
+      "confidence": 0.93,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "renewal_type",
+      "value": "auto",
+      "page": 3,
+      "quote": "This Agreement shall automatically renew for successive twelve (12) month Renewal Terms unless either party gives written notice of non-renewal at least thirty (30) days prior to the end of the then-current term.",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "term_months",
+      "value": 12,
+      "page": 2,
+      "quote": "The Initial Term is twelve (12) months from the Effective Date.",
+      "confidence": 0.95,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "vendor_name",
+      "value": "Acme Cloud Pvt Ltd",
+      "page": 1,
+      "quote": "This Agreement is made between Acme Cloud Pvt Ltd, Bengaluru (\"Provider\") and Ravi Trading Co, Pune (\"Customer\").",
+      "confidence": 0.96,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "vendor_notice_email",
+      "value": "renewals@acmecloud.in",
+      "page": 5,
+      "quote": "Provider: renewals@acmecloud.in",
+      "confidence": 0.95,
+      "extractor": "pdf-text-rules"
+    }
+  ],
+  "steps": [
+    {
+      "seq": 0,
+      "name": "ingest",
+      "status": "ok",
+      "latencyMs": 0,
+      "detail": {
+        "bytes": 871
+      }
+    },
+    {
+      "seq": 1,
+      "name": "extract",
+      "status": "ok",
+      "latencyMs": 0,
+      "detail": {
+        "facts": 11
+      }
+    },
+    {
+      "seq": 2,
+      "name": "policy",
+      "status": "ok",
+      "latencyMs": 0,
+      "detail": {
+        "kind": "ARMED"
+      }
+    },
+    {
+      "seq": 3,
+      "name": "gate",
+      "status": "ok",
+      "latencyMs": 0,
+      "detail": {
+        "code": "OK"
+      }
+    },
+    {
+      "seq": 4,
+      "name": "render",
+      "status": "ok",
+      "latencyMs": 9,
+      "detail": {
+        "pages": 2
+      }
+    },
+    {
+      "seq": 5,
+      "name": "dispatch",
+      "status": "ok",
+      "latencyMs": 39,
+      "detail": {
+        "tool": "email.send"
+      }
+    }
+  ],
+  "decision": {
+    "kind": "ARMED",
+    "reasons": [
+      "OK"
+    ]
+  },
+  "gate": "OK",
+  "dispatch": {
+    "tool": "email.send",
+    "messageId": "<1a0293f0-0fd5-9376-4ac5-7688ee91dde1@clause-effect.local>",
+    "envelopeTo": "sandbox@clause-effect.local",
+    "sandbox": true,
+    "preview": null,
+    "idempotencyKey": "idem_76d06bfab97100bbfc6d524dfa8ddd2c"
+  },
+  "actions": [
+    {
+      "id": "act_72e01eee76614ad58967",
+      "tool": "email.send",
+      "status": "sent",
+      "idempotencyKey": "idem_76d06bfab97100bbfc6d524dfa8ddd2c",
+      "externalRef": "<1a0293f0-0fd5-9376-4ac5-7688ee91dde1@clause-effect.local>",
+      "args": {
+        "intendedTo": "renewals@acmecloud.in",
+        "subject": "Notice of non-renewal — Acme Cloud Pvt Ltd",
+        "filename": "notice-acme-cloud-2026-12-29.pdf",
+        "sha256": "ae55e426d3c2723e7292b19ce1209f3c145eeab63cee48a132ecf487aa98feb7",
+        "pages": 2,
+        "lane": "sandbox"
+      }
+    }
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "ts": "2026-11-26T13:57:36.771Z",
+      "actor": "agent",
+      "type": "agent.started",
+      "payload": {
+        "contractId": "acme-cloud",
+        "lane": "live",
+        "clock": "2026-11-27",
+        "actor": "demo"
+      },
+      "hash": "720448af12918dc7ab92f0b4641c5b44a7ab9500344df137f98131e2222492bf"
+    },
+    {
+      "seq": 1,
+      "ts": "2026-11-26T13:57:36.771Z",
+      "actor": "agent",
+      "type": "contract.ingested",
+      "payload": {
+        "path": "demo/pdfs/acme-cloud.pdf",
+        "sha256": "137a0adb1688ac81"
+      },
+      "hash": "fdbfedfddecc7f150efa1c6af7980a4d523662eb49c133d6b406fa6523e2891b"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-11-26T13:57:36.771Z",
+      "actor": "agent",
+      "type": "facts.extracted",
+      "payload": {
+        "count": 11,
+        "extractor": "pdf-text-rules"
+      },
+      "hash": "0e6be3bac71737e9b2eaad957b59b7e9485a2f5d10f63452967180489d6e56d0"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-11-26T13:57:36.771Z",
+      "actor": "policy",
+      "type": "decision.computed",
+      "payload": {
+        "kind": "ARMED",
+        "reasons": [
+          "OK"
+        ]
+      },
+      "hash": "e5b5f9738d3bf875844b040cbbd0d4453a6e6bee1852a43139888eee6035b32d"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-11-26T13:57:36.771Z",
+      "actor": "gateway",
+      "type": "gate.checked",
+      "payload": {
+        "code": "OK",
+        "allowed": true,
+        "approved": false
+      },
+      "hash": "12aa47d5e4f3e16206b19d169da4e8caa960aaefaa7e5667f6afa2977aadf6a8"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-11-26T13:57:36.771Z",
+      "actor": "agent",
+      "type": "letter.rendered",
+      "payload": {
+        "pages": 2,
+        "bytes": 5002,
+        "sha256": "ae55e426d3c2723e7292b19ce1209f3c145eeab63cee48a132ecf487aa98feb7",
+        "path": ".tmp/demo/outbox/notice-acme-cloud-2026-12-29.pdf"
+      },
+      "hash": "4073c74cbe1409eb97ac3326cfe62265868112c6b5f9c8609550c7e7e23e8cfe"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-11-26T13:57:36.771Z",
+      "actor": "gateway",
+      "type": "action.sent",
+      "payload": {
+        "tool": "email.send",
+        "messageId": "<1a0293f0-0fd5-9376-4ac5-7688ee91dde1@clause-effect.local>",
+        "envelopeTo": "sandbox@clause-effect.local",
+        "sandbox": true,
+        "preview": null,
+        "idempotencyKey": "idem_76d06bfab97100bbfc6d524dfa8ddd2c"
+      },
+      "hash": "26be3b7a392329315c97d54177316c33bb783bb2a1118fa29e70300b7525c723"
+    },
+    {
+      "seq": 7,
+      "ts": "2026-11-26T13:57:36.771Z",
+      "actor": "agent",
+      "type": "run.completed",
+      "payload": {
+        "elapsedMs": 39
+      },
+      "hash": "4de48cac3c4157f3366e260ad4ad241df9d1802ffeb5249b65215b9431d6d37b"
+    }
+  ],
+  "audit": {
+    "ok": true,
+    "reason": null,
+    "head": "4de48cac3c4157f3366e260ad4ad241df9d1802ffeb5249b65215b9431d6d37b"
+  }
+}

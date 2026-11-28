@@ -1,0 +1,36 @@
+{
+  "name": "clause-and-effect",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Autonomous contract-renewal notice agent. Reads the clause, computes the deadline, sends the notice, proves it.",
+  "scripts": {
+    "db:init": "tsx scripts/init-db.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:reset": "node -e \"require('fs').rmSync('data',{recursive:true,force:true})\" && npm run db:init && npm run db:seed",
+    "analyze": "tsx scripts/analyze.ts",
+    "pdf:make": "tsx scripts/make-pdfs.ts",
+    "pdf:check": "tsx scripts/read-pdf.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "demo": "tsx scripts/demo.ts",
+    "traces": "tsx scripts/export-traces.ts",
+    "traps": "tsx traps/run.ts",
+    "send": "tsx scripts/send-notice.ts",
+    "serve": "tsx src/server/app.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.15.0",
+    "nodemailer": "^10.6.0",
+    "pdf-lib": "^1.17.1",
+    "unpdf": "^2.2.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/nodemailer": "^8.0.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

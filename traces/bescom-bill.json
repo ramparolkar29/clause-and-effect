@@ -1,0 +1,278 @@
+{
+  "contractId": "bescom-bill",
+  "note": "chore stopped at the approval gate",
+  "agentClock": "2026-11-27",
+  "exportedAt": "2026-11-26T13:57:41.953Z",
+  "source": {
+    "path": "demo/contracts/bescom-bill.md",
+    "sha256": "b372d18c4b9bf2639aa17714d7753c7e7f3cc315fdf348dcec9bcbbce872aa01"
+  },
+  "run": {
+    "id": "run_e4e40b93dcf242f08710",
+    "trigger": "console",
+    "lane": "dry-run",
+    "status": "completed",
+    "startedAt": "2026-11-26T13:57:36.320Z",
+    "endedAt": "2026-11-26T13:57:36.373Z"
+  },
+  "deadline": {
+    "renewalDate": "2026-12-03",
+    "noticeDueDate": "2026-12-03",
+    "status": "ACTION_REQUIRED",
+    "daysUntilDue": 6
+  },
+  "facts": [
+    {
+      "field": "amount_minor",
+      "value": 341200,
+      "page": 1,
+      "quote": "Amount payable: INR 3,412.00",
+      "confidence": 0.95,
+      "extractor": "fixture-ground-truth"
+    },
+    {
+      "field": "chore_kind",
+      "value": "bill",
+      "page": 1,
+      "quote": "BESCOM monthly electricity bill",
+      "confidence": 0.98,
+      "extractor": "fixture-ground-truth"
+    },
+    {
+      "field": "currency",
+      "value": "INR",
+      "page": 1,
+      "quote": "All amounts in Indian Rupees",
+      "confidence": 0.98,
+      "extractor": "fixture-ground-truth"
+    },
+    {
+      "field": "customer_name",
+      "value": "Ravi Trading Co",
+      "page": 1,
+      "quote": "Consumer name: Ravi Trading Co",
+      "confidence": 0.94,
+      "extractor": "fixture-ground-truth"
+    },
+    {
+      "field": "due_date",
+      "value": "2026-12-03",
+      "page": 1,
+      "quote": "Due date: 3 December 2026",
+      "confidence": 0.96,
+      "extractor": "fixture-ground-truth"
+    },
+    {
+      "field": "payee_name",
+      "value": "BESCOM",
+      "page": 1,
+      "quote": "Pay to: BESCOM",
+      "confidence": 0.97,
+      "extractor": "fixture-ground-truth"
+    },
+    {
+      "field": "payee_ref",
+      "value": "RR-4417-2208",
+      "page": 1,
+      "quote": "RR Number: RR-4417-2208",
+      "confidence": 0.96,
+      "extractor": "fixture-ground-truth"
+    },
+    {
+      "field": "vendor_name",
+      "value": "BESCOM",
+      "page": 1,
+      "quote": "Bangalore Electricity Supply Company Limited (BESCOM)",
+      "confidence": 0.97,
+      "extractor": "fixture-ground-truth"
+    }
+  ],
+  "steps": [
+    {
+      "seq": 0,
+      "name": "ingest",
+      "status": "ok",
+      "latencyMs": 0,
+      "detail": {
+        "bytes": 1456
+      }
+    },
+    {
+      "seq": 1,
+      "name": "extract",
+      "status": "ok",
+      "latencyMs": 0,
+      "detail": {
+        "facts": 8
+      }
+    },
+    {
+      "seq": 2,
+      "name": "policy",
+      "status": "ok",
+      "latencyMs": 0,
+      "detail": {
+        "kind": "AWAITING_APPROVAL",
+        "chore": "bill"
+      }
+    },
+    {
+      "seq": 3,
+      "name": "gate",
+      "status": "ok",
+      "latencyMs": 0,
+      "detail": {
+        "code": "APPROVAL_REQUIRED"
+      }
+    },
+    {
+      "seq": 4,
+      "name": "render",
+      "status": "ok",
+      "latencyMs": 7,
+      "detail": {
+        "pages": 2
+      }
+    }
+  ],
+  "decision": {
+    "kind": "AWAITING_APPROVAL",
+    "reasons": [
+      "APPROVAL_BEFORE_PAYMENT"
+    ]
+  },
+  "gate": "APPROVAL_REQUIRED",
+  "dispatch": null,
+  "actions": [
+    {
+      "id": "act_6ae4e4fd62c54adf8165",
+      "tool": "pay.sandbox",
+      "status": "awaiting_approval",
+      "idempotencyKey": "idem_052b86bc32ea64550d6c35ced0911875:proposal",
+      "externalRef": null,
+      "args": {
+        "tool": "pay.sandbox",
+        "plan": {
+          "tool": "pay.sandbox",
+          "label": "pay BESCOM",
+          "summary": "pay INR 3,412 to BESCOM by 2026-12-03",
+          "args": {
+            "payee": "BESCOM",
+            "ref": "RR-4417-2208",
+            "amountMinor": 341200,
+            "dueDate": "2026-12-03"
+          }
+        },
+        "reasons": [
+          "APPROVAL_BEFORE_PAYMENT"
+        ],
+        "title": "Electricity Bill — BESCOM, November 2026",
+        "vendor": "BESCOM"
+      }
+    }
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "ts": "2026-11-26T13:57:36.337Z",
+      "actor": "agent",
+      "type": "agent.started",
+      "payload": {
+        "contractId": "bescom-bill",
+        "lane": "dry-run",
+        "clock": "2026-11-27",
+        "actor": "demo-sweep"
+      },
+      "hash": "a1914a5d44266f570f34c9b50cbde4174bd0515145a1ceea020bede504b235cd"
+    },
+    {
+      "seq": 1,
+      "ts": "2026-11-26T13:57:36.337Z",
+      "actor": "agent",
+      "type": "contract.ingested",
+      "payload": {
+        "path": "demo/contracts/bescom-bill.md",
+        "sha256": "b372d18c4b9bf263"
+      },
+      "hash": "d1e4203653ff2d21674aedfc80461539bd68d1546c23f7846560a38ed4bc5f6e"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-11-26T13:57:36.337Z",
+      "actor": "agent",
+      "type": "facts.extracted",
+      "payload": {
+        "count": 8,
+        "extractor": "fixture-ground-truth"
+      },
+      "hash": "08106a8a1aa2a331d7fab436a2fd8bb76a0beb4d35ebbeeddacac93193947623"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-11-26T13:57:36.337Z",
+      "actor": "policy",
+      "type": "decision.computed",
+      "payload": {
+        "kind": "AWAITING_APPROVAL",
+        "reasons": [
+          "APPROVAL_BEFORE_PAYMENT"
+        ]
+      },
+      "hash": "92e7bb8a74989bf72b9ddf45fb26c8ce0e72e25e20a6c126ab5d98aa7f9808d3"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-11-26T13:57:36.337Z",
+      "actor": "gateway",
+      "type": "gate.checked",
+      "payload": {
+        "code": "APPROVAL_REQUIRED",
+        "allowed": false,
+        "approved": false
+      },
+      "hash": "01628ffc3a9e9f21209c5a1b095f9d111863765f2d5463f8c1f730e62bf6f3f8"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-11-26T13:57:36.337Z",
+      "actor": "agent",
+      "type": "approval.requested",
+      "payload": {
+        "actionId": "act_6ae4e4fd62c54adf8165",
+        "approvalId": "apr_98614e0a62bd4666ba14",
+        "tool": "pay.sandbox"
+      },
+      "hash": "ff9a6d7d87ac295a0e6d7dde864cece282ac9748c31ed62a710d65b7f82b18a6"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-11-26T13:57:36.337Z",
+      "actor": "agent",
+      "type": "letter.rendered",
+      "payload": {
+        "pages": 2,
+        "bytes": 3961,
+        "sha256": "0c0ee0c653034eccaaf128bd5b74e256c538dcb3f5c962d6696529abd1053048",
+        "path": ".tmp/demo/outbox/chore-bescom-bill-2026-12-03.pdf",
+        "dryRun": true
+      },
+      "hash": "33a71b722087790a89c20fad1f2a0911881753653017c5ded8f055902abcfaa6"
+    },
+    {
+      "seq": 7,
+      "ts": "2026-11-26T13:57:36.337Z",
+      "actor": "agent",
+      "type": "run.completed",
+      "payload": {
+        "dryRun": true,
+        "tool": "pay.sandbox"
+      },
+      "hash": "5beb37287a4ecb91c5a92c39e82db2e84287a300fc110b8739cfb9d33b1a0a76"
+    }
+  ],
+  "audit": {
+    "ok": true,
+    "reason": null,
+    "head": "5beb37287a4ecb91c5a92c39e82db2e84287a300fc110b8739cfb9d33b1a0a76"
+  }
+}

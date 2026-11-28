@@ -1,0 +1,191 @@
+{
+  "contractId": "globex-lease",
+  "note": "notice window already closed",
+  "agentClock": "2026-11-27",
+  "exportedAt": "2026-11-26T13:57:41.950Z",
+  "source": {
+    "path": "demo/pdfs/globex-lease.pdf",
+    "sha256": "0f2da124498cdf31d03af114081e10a00199b5e86aac5cc172bdcc0627c30989"
+  },
+  "run": {
+    "id": "run_3fda2577d99e46debad5",
+    "trigger": "console",
+    "lane": "dry-run",
+    "status": "halted",
+    "startedAt": "2026-11-26T13:57:36.384Z",
+    "endedAt": "2026-11-26T13:57:36.401Z"
+  },
+  "deadline": {
+    "renewalDate": "2027-01-09",
+    "noticeDueDate": "2026-10-11",
+    "status": "EXPIRED",
+    "daysUntilDue": -47
+  },
+  "facts": [
+    {
+      "field": "annual_value_minor",
+      "value": 240000000,
+      "page": 3,
+      "quote": "Monthly rent INR 2,00,000 payable in advance.",
+      "confidence": 0.9,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "currency",
+      "value": "INR",
+      "page": 3,
+      "quote": "All sums are stated in Indian Rupees (INR).",
+      "confidence": 0.96,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "customer_name",
+      "value": "Ravi Trading Co",
+      "page": 1,
+      "quote": "This Lease Deed is executed between Globex Realty LLP, Mumbai (\"Lessor\") and Ravi Trading Co, Pune (\"Lessee\").",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "effective_date",
+      "value": "2026-01-09",
+      "page": 2,
+      "quote": "Commencement Date: 9 January 2026.",
+      "confidence": 0.96,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "notice_days",
+      "value": 90,
+      "page": 4,
+      "quote": "This Lease shall be deemed renewed automatically for a like term of twelve (12) months unless the Lessee serves written notice at least ninety (90) days before expiry.",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "notice_method",
+      "value": "email",
+      "page": 4,
+      "quote": "Such notice shall be sent by email to the Lessor.",
+      "confidence": 0.92,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "renewal_term_months",
+      "value": 12,
+      "page": 4,
+      "quote": "This Lease shall be deemed renewed automatically for a like term of twelve (12) months unless the Lessee serves written notice at least ninety (90) days before expiry.",
+      "confidence": 0.93,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "renewal_type",
+      "value": "auto",
+      "page": 4,
+      "quote": "This Lease shall be deemed renewed automatically for a like term of twelve (12) months unless the Lessee serves written notice at least ninety (90) days before expiry.",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "term_months",
+      "value": 12,
+      "page": 2,
+      "quote": "The term of this Lease shall be twelve (12) months.",
+      "confidence": 0.95,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "vendor_name",
+      "value": "Globex Realty LLP",
+      "page": 1,
+      "quote": "This Lease Deed is executed between Globex Realty LLP, Mumbai (\"Lessor\") and Ravi Trading Co, Pune (\"Lessee\").",
+      "confidence": 0.96,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "vendor_notice_email",
+      "value": "contracts@globex.co.in",
+      "page": 5,
+      "quote": "Lessor email for notices: contracts@globex.co.in",
+      "confidence": 0.95,
+      "extractor": "pdf-text-rules"
+    }
+  ],
+  "steps": [],
+  "decision": {
+    "kind": "MISSED_WINDOW",
+    "reasons": [
+      "NOTICE_WINDOW_PASSED"
+    ]
+  },
+  "gate": "WINDOW_CLOSED",
+  "dispatch": null,
+  "actions": [],
+  "events": [
+    {
+      "seq": 0,
+      "ts": "2026-11-26T13:57:36.387Z",
+      "actor": "agent",
+      "type": "agent.started",
+      "payload": {
+        "contractId": "globex-lease",
+        "lane": "dry-run",
+        "clock": "2026-11-27",
+        "actor": "demo-sweep"
+      },
+      "hash": "89af5ae95879ac6b710c916316fed87a7eac76f8b9d8d469d3baf6d7afb408d7"
+    },
+    {
+      "seq": 1,
+      "ts": "2026-11-26T13:57:36.387Z",
+      "actor": "agent",
+      "type": "contract.ingested",
+      "payload": {
+        "path": "demo/pdfs/globex-lease.pdf",
+        "sha256": "0f2da124498cdf31"
+      },
+      "hash": "f098b85c982bba282be8125802b0640aca79492a9d8b6da2063a27f0f3c2b844"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-11-26T13:57:36.387Z",
+      "actor": "agent",
+      "type": "facts.extracted",
+      "payload": {
+        "count": 11,
+        "extractor": "pdf-text-rules"
+      },
+      "hash": "ee56a952fcb31cc05c69f599d1bb2139f8f9877fcd415b4992e9447cafa442cb"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-11-26T13:57:36.387Z",
+      "actor": "policy",
+      "type": "decision.computed",
+      "payload": {
+        "kind": "MISSED_WINDOW",
+        "reasons": [
+          "NOTICE_WINDOW_PASSED"
+        ]
+      },
+      "hash": "4fa4e85ccae6bc02c02141871c2fd9017fae46971b8f92ac8cecfee3ca0920ad"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-11-26T13:57:36.387Z",
+      "actor": "gateway",
+      "type": "gate.checked",
+      "payload": {
+        "code": "WINDOW_CLOSED",
+        "allowed": false,
+        "approved": false
+      },
+      "hash": "fa2b2aaeeec345f069b97716e979a22636cfd17f661259ecb48b9177505030eb"
+    }
+  ],
+  "audit": {
+    "ok": true,
+    "reason": null,
+    "head": "fa2b2aaeeec345f069b97716e979a22636cfd17f661259ecb48b9177505030eb"
+  }
+}

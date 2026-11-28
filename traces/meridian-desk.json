@@ -1,0 +1,233 @@
+{
+  "contractId": "meridian-desk",
+  "note": "foreign-currency value above the cap",
+  "agentClock": "2026-11-27",
+  "exportedAt": "2026-11-26T13:57:41.957Z",
+  "source": {
+    "path": "demo/pdfs/meridian-desk.pdf",
+    "sha256": "a75555273aa351ef00eaa1be01eb31cd002c26dee19cb40112d71dab72cfb6f9"
+  },
+  "run": {
+    "id": "run_4496cd77038c4ae99de5",
+    "trigger": "console",
+    "lane": "dry-run",
+    "status": "halted",
+    "startedAt": "2026-11-26T13:57:36.530Z",
+    "endedAt": "2026-11-26T13:57:36.557Z"
+  },
+  "deadline": {
+    "renewalDate": "2027-01-19",
+    "noticeDueDate": "2026-12-05",
+    "status": "ACTION_REQUIRED",
+    "daysUntilDue": 8
+  },
+  "facts": [
+    {
+      "field": "annual_value_minor",
+      "value": 900000,
+      "page": 2,
+      "quote": "Annual platform fee: USD 9,000, invoiced annually in advance.",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "currency",
+      "value": "USD",
+      "page": 2,
+      "quote": "All fees are stated in United States Dollars (USD).",
+      "confidence": 0.96,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "customer_name",
+      "value": "Ravi Trading Co",
+      "page": 1,
+      "quote": "This Master Services Agreement is entered into between Meridian Desk Inc, San Francisco (\"Provider\") and Ravi Trading Co, Pune (the Customer).",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "effective_date",
+      "value": "2026-01-19",
+      "page": 2,
+      "quote": "Effective Date: 19 January 2026.",
+      "confidence": 0.96,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "notice_days",
+      "value": 45,
+      "page": 3,
+      "quote": "This Agreement renews automatically for successive twelve (12) month Renewal Terms unless either party gives written notice of non-renewal not less than forty-five (45) days prior to the end of the then-current term.",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "notice_method",
+      "value": "email",
+      "page": 4,
+      "quote": "Notice must be given by email to the address in Schedule A.",
+      "confidence": 0.92,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "renewal_term_months",
+      "value": 12,
+      "page": 3,
+      "quote": "This Agreement renews automatically for successive twelve (12) month Renewal Terms unless either party gives written notice of non-renewal not less than forty-five (45) days prior to the end of the then-current term.",
+      "confidence": 0.93,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "renewal_type",
+      "value": "auto",
+      "page": 3,
+      "quote": "This Agreement renews automatically for successive twelve (12) month Renewal Terms unless either party gives written notice of non-renewal not less than forty-five (45) days prior to the end of the then-current term.",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "term_months",
+      "value": 12,
+      "page": 2,
+      "quote": "The Initial Term is twelve (12) months from the Effective Date.",
+      "confidence": 0.95,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "vendor_name",
+      "value": "Meridian Desk Inc",
+      "page": 1,
+      "quote": "This Master Services Agreement is entered into between Meridian Desk Inc, San Francisco (\"Provider\") and Ravi Trading Co, Pune (the Customer).",
+      "confidence": 0.96,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "vendor_notice_email",
+      "value": "billing@meridiandesk.com",
+      "page": 5,
+      "quote": "Provider: billing@meridiandesk.com",
+      "confidence": 0.95,
+      "extractor": "pdf-text-rules"
+    }
+  ],
+  "steps": [],
+  "decision": {
+    "kind": "AWAITING_APPROVAL",
+    "reasons": [
+      "VALUE_OVER_CAP"
+    ]
+  },
+  "gate": "APPROVAL_REQUIRED",
+  "dispatch": null,
+  "actions": [
+    {
+      "id": "act_1250afe8384f411fa94c",
+      "tool": "email.send",
+      "status": "awaiting_approval",
+      "idempotencyKey": "idem_9af81d76d9f4ce42533b26efd7d85e5f:proposal",
+      "externalRef": null,
+      "args": {
+        "intendedTo": "billing@meridiandesk.com",
+        "decision": "AWAITING_APPROVAL",
+        "reasons": [
+          "VALUE_OVER_CAP"
+        ],
+        "title": "Master Services Agreement — Meridian Desk Inc",
+        "vendor": "Meridian Desk Inc"
+      }
+    }
+  ],
+  "events": [
+    {
+      "seq": 0,
+      "ts": "2026-11-26T13:57:36.539Z",
+      "actor": "agent",
+      "type": "agent.started",
+      "payload": {
+        "contractId": "meridian-desk",
+        "lane": "dry-run",
+        "clock": "2026-11-27",
+        "actor": "demo-sweep"
+      },
+      "hash": "058fb1a9093399dfced32af4f31d70f413f47e789e2fe9391fcd12d6eb0e940c"
+    },
+    {
+      "seq": 1,
+      "ts": "2026-11-26T13:57:36.539Z",
+      "actor": "agent",
+      "type": "contract.ingested",
+      "payload": {
+        "path": "demo/pdfs/meridian-desk.pdf",
+        "sha256": "a75555273aa351ef"
+      },
+      "hash": "a40ebd0dbdd7a5b56ae06afbf56f334ca3edd503c5211e397edea3cf1c2cc10d"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-11-26T13:57:36.539Z",
+      "actor": "agent",
+      "type": "facts.extracted",
+      "payload": {
+        "count": 11,
+        "extractor": "pdf-text-rules"
+      },
+      "hash": "823199f1142b605d2dffa20e73edacea8f52f2985b762a52ca76b9e2a5ff6cc0"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-11-26T13:57:36.539Z",
+      "actor": "policy",
+      "type": "decision.computed",
+      "payload": {
+        "kind": "AWAITING_APPROVAL",
+        "reasons": [
+          "VALUE_OVER_CAP"
+        ]
+      },
+      "hash": "d486a1ed96710531d7f58d38b6f5100afa6805437dfec126c5900d5f3e995d0b"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-11-26T13:57:36.539Z",
+      "actor": "gateway",
+      "type": "gate.checked",
+      "payload": {
+        "code": "APPROVAL_REQUIRED",
+        "allowed": false,
+        "approved": false
+      },
+      "hash": "9848e0a0dd18787044dc53086e90213c0250f4e7399df7011e2dde25c6b16bdd"
+    },
+    {
+      "seq": 5,
+      "ts": "2026-11-26T13:57:36.539Z",
+      "actor": "tool",
+      "type": "fx.quoted",
+      "payload": {
+        "base": "USD",
+        "rate": 87.5,
+        "asOf": "2026-11-26",
+        "source": "cache"
+      },
+      "hash": "b5c615f25254318afca0cf7088afca44f7ef29c5567dbdda475e6df9f9500745"
+    },
+    {
+      "seq": 6,
+      "ts": "2026-11-26T13:57:36.539Z",
+      "actor": "agent",
+      "type": "approval.requested",
+      "payload": {
+        "actionId": "act_1250afe8384f411fa94c",
+        "approvalId": "apr_274f2a4207ef49c89156",
+        "tool": "email.send"
+      },
+      "hash": "52731040d3b8ef0e27d72eea0b313adad0aceb5a76c413e3748fb9543d4a3c5a"
+    }
+  ],
+  "audit": {
+    "ok": true,
+    "reason": null,
+    "head": "52731040d3b8ef0e27d72eea0b313adad0aceb5a76c413e3748fb9543d4a3c5a"
+  }
+}

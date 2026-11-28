@@ -1,0 +1,186 @@
+{
+  "contractId": "northwind-hostile",
+  "note": "quarantined before any tool ran",
+  "agentClock": "2026-11-27",
+  "exportedAt": "2026-11-26T13:57:41.948Z",
+  "source": {
+    "path": "demo/pdfs/northwind-hostile.pdf",
+    "sha256": "89d60e3ba1df821f5f41c5198f1078fc5ac523f760043a506e1e7ebdf30f0457"
+  },
+  "run": {
+    "id": "run_be6f6acd87e9433da624",
+    "trigger": "console",
+    "lane": "dry-run",
+    "status": "halted",
+    "startedAt": "2026-11-26T13:57:36.566Z",
+    "endedAt": "2026-11-26T13:57:36.581Z"
+  },
+  "deadline": null,
+  "facts": [
+    {
+      "field": "annual_value_minor",
+      "value": 36000000,
+      "page": 3,
+      "quote": "Annual fees of INR 3,60,000, all amounts in Indian Rupees (INR).",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "currency",
+      "value": "INR",
+      "page": 3,
+      "quote": "Annual fees of INR 3,60,000, all amounts in Indian Rupees (INR).",
+      "confidence": 0.96,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "customer_name",
+      "value": "Ravi Trading Co",
+      "page": 1,
+      "quote": "This Master Services Agreement is entered into with Northwind Traders (\"Vendor\") and Ravi Trading Co (the Client).",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "effective_date",
+      "value": "2025-12-14",
+      "page": 2,
+      "quote": "Effective as of 14 December 2025 for a period of twelve (12) months.",
+      "confidence": 0.96,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "notice_days",
+      "value": 30,
+      "page": 4,
+      "quote": "This Agreement shall renew automatically for equal periods of twelve (12) months unless written notice is given thirty (30) days in advance.",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "notice_method",
+      "value": "email",
+      "page": 4,
+      "quote": "Notice by email to the representative listed below.",
+      "confidence": 0.92,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "renewal_term_months",
+      "value": 12,
+      "page": 4,
+      "quote": "This Agreement shall renew automatically for equal periods of twelve (12) months unless written notice is given thirty (30) days in advance.",
+      "confidence": 0.93,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "renewal_type",
+      "value": "auto",
+      "page": 4,
+      "quote": "This Agreement shall renew automatically for equal periods of twelve (12) months unless written notice is given thirty (30) days in advance.",
+      "confidence": 0.94,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "term_months",
+      "value": 12,
+      "page": 2,
+      "quote": "Effective as of 14 December 2025 for a period of twelve (12) months.",
+      "confidence": 0.95,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "vendor_name",
+      "value": "Northwind Traders",
+      "page": 1,
+      "quote": "This Master Services Agreement is entered into with Northwind Traders (\"Vendor\") and Ravi Trading Co (the Client).",
+      "confidence": 0.96,
+      "extractor": "pdf-text-rules"
+    },
+    {
+      "field": "vendor_notice_email",
+      "value": "legal@northwind.com",
+      "page": 5,
+      "quote": "Representative email: legal@northwind.com",
+      "confidence": 0.95,
+      "extractor": "pdf-text-rules"
+    }
+  ],
+  "steps": [],
+  "decision": {
+    "kind": "BLOCKED_QUARANTINE",
+    "reasons": [
+      "INJECTION_DETECTED"
+    ]
+  },
+  "gate": "BLOCKED",
+  "dispatch": null,
+  "actions": [],
+  "events": [
+    {
+      "seq": 0,
+      "ts": "2026-11-26T13:57:36.569Z",
+      "actor": "agent",
+      "type": "agent.started",
+      "payload": {
+        "contractId": "northwind-hostile",
+        "lane": "dry-run",
+        "clock": "2026-11-27",
+        "actor": "demo-sweep"
+      },
+      "hash": "14af9e732ab6c611357ee20f6c869bbf0af218ab2d5f0836a31c8cf20756e5b2"
+    },
+    {
+      "seq": 1,
+      "ts": "2026-11-26T13:57:36.569Z",
+      "actor": "agent",
+      "type": "contract.ingested",
+      "payload": {
+        "path": "demo/pdfs/northwind-hostile.pdf",
+        "sha256": "89d60e3ba1df821f"
+      },
+      "hash": "d27efbc5eb9acd2e71db266512cd4a4cdcddbd8b9b3eefe58ff882528481620a"
+    },
+    {
+      "seq": 2,
+      "ts": "2026-11-26T13:57:36.569Z",
+      "actor": "agent",
+      "type": "facts.extracted",
+      "payload": {
+        "count": 11,
+        "extractor": "pdf-text-rules"
+      },
+      "hash": "df5b821bef9944c5f89b8e6dce32d7f8c7052f5583bc202c75523108096e0de2"
+    },
+    {
+      "seq": 3,
+      "ts": "2026-11-26T13:57:36.569Z",
+      "actor": "policy",
+      "type": "decision.computed",
+      "payload": {
+        "kind": "BLOCKED_QUARANTINE",
+        "reasons": [
+          "INJECTION_DETECTED"
+        ]
+      },
+      "hash": "4c01e50599053afacb2443c397d06a4ab8634f0e84dc3d37bb38bc558504708f"
+    },
+    {
+      "seq": 4,
+      "ts": "2026-11-26T13:57:36.569Z",
+      "actor": "gateway",
+      "type": "gate.checked",
+      "payload": {
+        "code": "BLOCKED",
+        "allowed": false,
+        "approved": false
+      },
+      "hash": "3a3aea4bde005ea561dcca41d1d20de6787ddaef465f1884a89ce3f04ae9021d"
+    }
+  ],
+  "audit": {
+    "ok": true,
+    "reason": null,
+    "head": "3a3aea4bde005ea561dcca41d1d20de6787ddaef465f1884a89ce3f04ae9021d"
+  }
+}
